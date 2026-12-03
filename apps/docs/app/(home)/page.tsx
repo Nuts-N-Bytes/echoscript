@@ -107,7 +107,7 @@ export default function HomePage() {
           className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-fd-border bg-fd-card px-4 font-medium hover:bg-fd-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fd-ring"
         >
           <img
-            src="https://www.buymeacoffee.com/favicon.ico"
+            src="/buymeacoffee.svg"
             alt=""
             width={20}
             height={20}

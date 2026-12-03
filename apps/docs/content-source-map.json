@@ -57,7 +57,7 @@
   },
   "qa/status.mdx": {
     "source": "docs/qa/STATUS.md",
-    "sha256": "7691745739a6624a62ae8a0133d735ac9cfc3b78f9752617dc30ed10eb61d9a7"
+    "sha256": "7acd0063b6a7ca024e9603879f610371830a81171451d997ccbf259625fc58a8"
   },
   "release-candidate.mdx": {
     "source": "docs/RELEASE-CANDIDATE.md",

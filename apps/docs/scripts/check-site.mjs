@@ -78,13 +78,15 @@ try {
     );
     assert(
       html.includes('href="https://buymeacoffee.com/HughMann87"') &&
-        html.includes("https://www.buymeacoffee.com/favicon.ico"),
+        html.includes('src="/buymeacoffee.svg"'),
       `${path}: missing Buy Me a Coffee button`,
     );
     for (const match of html.matchAll(/href="(\/docs[^"?#]*)[^"\n]*"/g))
       internal.add(match[1]);
   }
   for (const path of internal) if (!routes.has(path)) await request(path);
+  const supportIcon = await request("/buymeacoffee.svg");
+  assert(supportIcon.headers.get("content-type")?.includes("image/svg+xml"));
   const search = await (
     await request("/api/search?query=examiner%20notes")
   ).json();

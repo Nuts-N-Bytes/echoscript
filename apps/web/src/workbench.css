@@ -414,6 +414,9 @@ footer .support-link {
   align-items: center;
   min-height: 44px;
   gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
   color: #dce5e9;
 }
 footer .support-link img {

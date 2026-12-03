@@ -1,7 +1,10 @@
 package org.echoscript.app
 
 import android.content.Intent
+import android.content.ActivityNotFoundException
+import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
@@ -325,6 +328,21 @@ private fun VaultApp(model: VaultModel = viewModel()) {
                     }
                     Text("Development preview · synthetic evaluation · beta gate pending", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (!screen.ready && screen.job == null) Text(screen.message, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    OutlinedButton(
+                        onClick = {
+                            try {
+                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://buymeacoffee.com/HughMann87")))
+                            } catch (_: ActivityNotFoundException) {
+                                Toast.makeText(context, "No browser available to open Buy Me a Coffee.", Toast.LENGTH_LONG).show()
+                            }
+                        },
+                        enabled = !busy,
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("support-link"),
+                    ) {
+                        Glyph(R.drawable.ic_buymeacoffee)
+                        Spacer(Modifier.width(8.dp))
+                        Text("Buy me a coffee")
+                    }
                 }
             }
             }

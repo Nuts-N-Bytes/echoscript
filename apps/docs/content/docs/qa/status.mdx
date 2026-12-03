@@ -205,6 +205,10 @@ Evaluation of the published exact-build acceptance record still reports `BETA GA
 
 The documentation site content check, type check, production build and HTTP verification passed locally, including the support link on all 28 documentation routes and the home page. The browser workbench build, hosting tests and JavaScript lint also passed; its support icon is bundled locally. These checks used Node 26 rather than the repository's supported Node 24, and do not establish deployment, visual-device acceptance or beta readiness.
 
+## Support footer follow-up
+
+The shared Android screen layout now includes a support button that opens the external page only when selected. The browser workbench and documentation use locally bundled icons, and the documentation support links share the outlined button styling. Browser build, hosting tests and JavaScript lint passed locally on Node 26. Android compilation was blocked locally because the Android Gradle plugin could not be resolved; Android device and light/dark checks were not run. Documentation type/build checks were blocked by an unavailable updated dependency and denied dependency installation. These results do not establish deployment, device acceptance or beta readiness.
+
 ## Buy me a coffee
 
-<a href="https://buymeacoffee.com/HughMann87"><img src="https://www.buymeacoffee.com/favicon.ico" width="20" height="20" alt="" /> Buy me a coffee</a>
+<a href="https://buymeacoffee.com/HughMann87"><img src="/buymeacoffee.svg" width="20" height="20" alt="" /> Buy me a coffee</a>

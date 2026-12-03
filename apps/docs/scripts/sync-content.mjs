@@ -109,7 +109,12 @@ for (const { source, target } of entries) {
     }
     // MDX does not accept Markdown's angle-bracket autolinks as JSX.
     // Preserve the displayed URL and destination using normal link syntax.
-    let transformed = line.replace(/<(https?:\/\/[^<>\s]+)>/g, "[$1]($1)");
+    let transformed = line
+      .replace(/<(https?:\/\/[^<>\s]+)>/g, "[$1]($1)")
+      .replace(
+        'src="https://www.buymeacoffee.com/favicon.ico"',
+        'src="/buymeacoffee.svg"',
+      );
     const links = [...transformed.matchAll(/(!?\[[^\]\n]*\])\(([^\s)]+)\)/g)];
     for (const match of links.reverse()) {
       const href = match[2];

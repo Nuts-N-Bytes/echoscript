@@ -21,8 +21,11 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.espresso.intent.Intents
 import androidx.test.espresso.intent.Intents.intending
+import androidx.test.espresso.intent.Intents.intended
 import androidx.test.espresso.intent.matcher.IntentMatchers.hasAction
+import androidx.test.espresso.intent.matcher.IntentMatchers.hasData
 import androidx.test.platform.app.InstrumentationRegistry
+import org.hamcrest.Matchers.allOf
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -33,6 +36,25 @@ class OfflineInterfaceTest {
 
     private fun waitFor(text: String, timeout: Long = 120000) {
         ui.waitUntil(timeoutMillis = timeout) { ui.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test fun supportLinkAppearsOnEachScreenAndOpensTheRequestedUrl() {
+        Intents.init()
+        try {
+            val browserIntent = allOf(hasAction(Intent.ACTION_VIEW), hasData("https://buymeacoffee.com/HughMann87"))
+            intending(browserIntent).respondWith(ActivityResult(Activity.RESULT_CANCELED, null))
+            for (page in listOf("Cases", "Analyze", "Transcript", "Export")) {
+                ui.onNodeWithText(page).performClick()
+                ui.onNodeWithTag("support-link").performScrollTo().assertIsDisplayed()
+            }
+            ui.onNodeWithTag("support-link").performClick()
+            intended(browserIntent)
+            ui.onNodeWithContentDescription("Settings").performClick()
+            ui.onNodeWithText("Light").performScrollTo().performClick()
+            ui.onNodeWithTag("support-link").performScrollTo().assertIsDisplayed()
+            ui.onNodeWithText("Dark").performScrollTo().performClick()
+            ui.onNodeWithTag("support-link").performScrollTo().assertIsDisplayed()
+        } finally { Intents.release() }
     }
     private fun click(text: String, navigation: Boolean = false) {
         waitFor(text, 30000)
