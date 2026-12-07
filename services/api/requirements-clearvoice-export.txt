@@ -57,7 +57,7 @@ setuptools==78.1.0
 socksio==1.0.0
 soundfile==0.12.1
 soupsieve==4.1
-soxr==1.1.0
+soxr==1.2.0
 sympy==1.14.0
 threadpoolctl==3.8.0
 torch==2.10.0+cpu
